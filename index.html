@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRISTIAN GUERRA | Zapatería Daniel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --rojo: #e63946; --negro: #1a1a1a; --gris: #f4f4f4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--gris); color: var(--negro); padding-bottom: 50px; }
+
+        /* Cabecera */
+        header { background: white; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.4rem; font-weight: 700; text-transform: uppercase; }
+        .logo span { color: var(--rojo); }
+
+        /* Menú de Categorías */
+        .nav-categories { 
+            display: flex; justify-content: center; background: white; 
+            padding: 10px; overflow-x: auto; white-space: nowrap; 
+            border-bottom: 1px solid #ddd;
+        }
+        .nav-btn { 
+            background: none; border: 1px solid var(--negro); padding: 5px 15px; 
+            margin: 0 5px; border-radius: 20px; font-size: 0.8rem; cursor: pointer;
+        }
+        .nav-btn.active { background: var(--negro); color: white; }
+
+        /* Grid de Productos */
+        .container { padding: 15px; }
+        .category-section { display: none; } /* Ocultas por defecto */
+        .active-section { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card img { width: 100%; height: 160px; object-fit: cover; }
+        .info { padding: 10px; text-align: center; flex-grow: 1; }
+        .info h3 { font-size: 0.85rem; height: 32px; overflow: hidden; margin-bottom: 5px; }
+        .price { font-size: 1.1rem; font-weight: 700; color: var(--rojo); margin-bottom: 10px; }
+        .btn-buy { display: block; background: var(--negro); color: white; text-decoration: none; padding: 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+
+        /* WhatsApp */
+        .ws-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 2000; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CHRISTIAN <span>GUERRA</span></div>
+    </header>
+
+    <div class="nav-categories">
+        <button class="nav-btn active" onclick="showCat('tenis', this)">TENIS</button>
+        <button class="nav-btn" onclick="showCat('zapatos', this)">ZAPATOS</button>
+        <button class="nav-btn" onclick="showCat('ofertas', this)">OFERTAS</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="tenis" class="category-section active-section">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Tenis Nike">
+                <div class="info">
+                    <h3>Nike Air Max Red</h3>
+                    <p class="price">$2,499</p>
+                    <a href="https://wa.me/5213316051410?text=Me%20interesan%20los%20Nike%20Air%20Max" class="btn-buy">PEDIR INFO</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" alt="Tenis Jordan">
+                <div class="info">
+                    <h3>Jordan Retro High</h3>
+                    <p class="price">$3,200</p>
+                    <a href="https://mpago.li/19VJm4e" class="btn-buy">COMPRAR</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="zapatos" class="category-section">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400" alt="Zapato Piel">
+                <div class="info">
+                    <h3>Zapato Oxford Piel</h3>
+                    <p class="price">$1,450</p>
+                    <a href="#" class="btn-buy">COMPRAR</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="ofertas" class="category-section">
+            <p style="grid-column: 1/-1; text-align: center; padding: 20px;">Próximamente ofertas...</p>
+        </div>
+
+    </div>
+
+    <a href="https://wa.me/5213316051410" class="ws-float">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30">
+    </a>
+
+    <script>
+        function showCat(catId, btn) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.category-section').forEach(sec => sec.classList.remove('active-section'));
+            // Quitar clase activa de botones
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Mostrar la seleccionada
+            document.getElementById(catId).classList.add('active-section');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
